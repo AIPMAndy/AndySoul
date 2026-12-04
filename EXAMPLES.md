@@ -1,6 +1,6 @@
 # Usage Examples
 
-Real-world examples of how these directives change Claude's behavior.
+Illustrative teaching scenarios showing intended behavior. These are not verified customer cases, controlled experiments, observed line counts, or guaranteed results.
 
 ## Example 1: Feature Request - Add User Authentication
 
