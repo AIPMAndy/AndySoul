@@ -22,24 +22,37 @@
 
 *English: a drop-in CLAUDE.md / AGENTS.md / .cursorrules rules template that helps Claude Code, Codex and Cursor make fewer mistakes.*
 
-## 30 秒装上
+## 安全安装（先审查，再写入）
+
+在项目根目录操作。以下命令先下载规则到临时目录，检查内容后再选择一个目标文件。若下载失败，不要继续；已有项目规则必须手动合并，不要覆盖。
 
 ```bash
-# Claude Code
-curl -o CLAUDE.md https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-
-# OpenAI Codex（读取 AGENTS.md）
-curl -o AGENTS.md https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-
-# Cursor
-curl -o .cursorrules https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
+# 1. Download to a temporary directory, not over project rules.
+review_dir=$(mktemp -d)
+curl -fL https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md \
+  -o "$review_dir/CLAUDE.md" && test -s "$review_dir/CLAUDE.md" && cat "$review_dir/CLAUDE.md"
 ```
 
+确认内容适合当前项目后执行：
+
+```bash
+# 2. Choose ONE destination: CLAUDE.md, AGENTS.md, or .cursorrules.
+target=AGENTS.md
+if [ -e "$target" ] || [ -L "$target" ]; then
+  printf 'Existing rules: %s; review and merge manually.\n' "$target"
+else
+  test -s "$review_dir/CLAUDE.md" && (set -C; cat "$review_dir/CLAUDE.md" > "$target")
+fi
+```
+
+Claude Code 选 `CLAUDE.md`；Codex 选 `AGENTS.md`；Cursor 可使用旧版 `.cursorrules` 或将内容按项目现有规则格式合并。模板不能保证模型遵循每条规则；安装后用实际小任务验证。
 其他 Agent：把 [`CLAUDE.md`](./CLAUDE.md) 的内容贴进它的系统提示词或项目指令文件。
 
 ## 装上之后有什么不同
 
-**之前**（常见的 LLM 行为）：
+以下为教学模拟，不是实测客户案例、性能对照实验或效果保证。
+
+**之前**（示意）：
 
 ```
 用户："给登录表单添加验证"
@@ -135,7 +148,7 @@ Claude Code 读取 `CLAUDE.md`，OpenAI Codex 读取 `AGENTS.md`，Cursor 读取
 
 可以找我聊求职咨询、AI 增长和副业陪跑，服务范围和费用先沟通确认。
 
-微信 `AIPMAndy`（备注「AndySoul」）· [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/) · [Grok Bot 中文攻略](https://aipmandy.github.io/grok-bot-handbook/)
+微信 `AIPMAndy`（备注「AndySoul」）· [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · [咨询与服务](https://metaver.vip/services) · [Grok Bot 中文攻略](https://aipmandy.github.io/grok-bot-handbook/)
 
 *AI Chief Andy (Andy Liu, @AIPMAndy on GitHub and X) is a former Tencent and Baidu AI product expert and former VP at an LLM unicorn, now a serial entrepreneur focused on AI and product methodology.*
 
@@ -151,7 +164,7 @@ Claude Code 读取 `CLAUDE.md`，OpenAI Codex 读取 `AGENTS.md`，Cursor 读取
 
 ## 许可证
 
-MIT，可自由使用、修改，无需署名。与 Anthropic、OpenAI、Cursor 或任何 AI 公司无关。
+MIT，可自由使用、修改；复制或分发软件的全部或实质部分时必须保留版权与许可声明。与 Anthropic、OpenAI、Cursor 或任何 AI 公司无关。
 
 如果对你有用，点个 Star，或在 [X 上分享](https://twitter.com/intent/tweet?text=推荐%20AndySoul%20-%20适用于%20AI%20编码%20Agent（Claude、Codex、Cursor）的通用指令%20-%20结合认知公理、马斯克方法论和%20Karpathy%20原则&url=https://github.com/AIPMAndy/AndySoul)。
 
