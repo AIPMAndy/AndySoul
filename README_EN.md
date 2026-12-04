@@ -14,7 +14,7 @@ Universal behavioral guidelines for AI coding agents (Claude Code, Codex, Cursor
 
 **Works with: Claude Code, OpenAI Codex, Cursor, and any AI agent that reads project instructions.**
 
-**[中文](./README.md) | [English](./README.md)**
+**[中文](./README.md) | [English](./README_EN.md)**
 
 ## What This Is
 
@@ -27,7 +27,7 @@ A **universal configuration file** designed to make AI coding agents:
 
 **Compatible with:**
 - 🤖 **Claude Code** (via `CLAUDE.md`)
-- 🔧 **OpenAI Codex** (via `.cursorrules` or system prompt)
+- 🔧 **OpenAI Codex** (via `AGENTS.md`)
 - ⚡ **Cursor** (via `.cursorrules`)
 - 🎯 **Any AI agent** that reads project instructions
 
@@ -50,33 +50,32 @@ Built on three pillars:
 - An application framework
 - A replacement for domain-specific instructions
 
-## Quick Start
+## Safe installation
+
+Run from the project root. Download to a temporary directory and inspect the file before installation. Do not proceed if the download fails; merge existing project instructions manually rather than replacing them.
 
 ```bash
-# For Claude Code
-curl -o CLAUDE.md https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-
-# For Cursor / Codex
-curl -o .cursorrules https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-
-# Or browse templates for specific use cases
-curl -O https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/TEMPLATES.md
+# 1. Download to a temporary directory, not over project rules.
+review_dir=$(mktemp -d)
+curl -fL https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md \
+  -o "$review_dir/CLAUDE.md" && test -s "$review_dir/CLAUDE.md" && cat "$review_dir/CLAUDE.md"
 ```
+
+Once reviewed, choose one target and run:
+
+```bash
+# 2. Choose ONE destination: CLAUDE.md, AGENTS.md, or .cursorrules.
+target=AGENTS.md
+if [ -e "$target" ] || [ -L "$target" ]; then
+  printf 'Existing rules: %s; review and merge manually.\n' "$target"
+else
+  test -s "$review_dir/CLAUDE.md" && (set -C; cat "$review_dir/CLAUDE.md" > "$target")
+fi
+```
+
+For Claude Code choose `CLAUDE.md`; for Codex choose `AGENTS.md`; for Cursor use legacy `.cursorrules` or merge into the project's current rule format. These rules are guidance, not a guarantee of agent behavior. Verify with a small real task.
 
 ## How to Use
-
-### For Claude Code
-Copy `CLAUDE.md` to your project root:
-```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-```
-Claude Code will automatically load it.
-
-### For Cursor / Codex
-Copy as `.cursorrules`:
-```bash
-curl -o .cursorrules https://raw.githubusercontent.com/AIPMAndy/AndySoul/main/CLAUDE.md
-```
 
 ### For Other AI Agents
 Copy the content and adapt to your agent's configuration format (system prompt, instruction file, etc.).
@@ -93,7 +92,7 @@ The file is modular - keep what fits your workflow, remove what doesn't.
 ## Documentation
 
 - 📖 **[Templates](./TEMPLATES.md)** - 6 pre-configured templates for different use cases
-- 💡 **[Examples](./EXAMPLES.md)** - Before/after comparisons showing real behavior changes
+- 💡 **[Examples](./EXAMPLES.md)** - Illustrative before/after comparisons (not measured outcomes)
 - 🇨🇳 **[中文文档](./README.md)** - Complete Chinese documentation
 
 ## What Makes This Different
@@ -132,7 +131,9 @@ Strip away conventions and analogies. Derive solutions from fundamental truths (
 
 ## Examples
 
-**Before** (typical LLM behavior):
+Illustrative teaching simulation, not a measured experiment or customer result.
+
+**Before** (illustrative):
 ```
 User: "Add validation to the login form"
 AI: [Adds validation + refactors form + updates styles + adds unused error states]
@@ -190,7 +191,7 @@ This is a living document. If you find improvements:
 
 ## License
 
-MIT - Use freely, modify as needed, no attribution required.
+MIT — use and modify freely; preserve the copyright and permission notices in all copies or substantial portions, as specified in [LICENSE](LICENSE).
 
 ## Acknowledgments
 
@@ -202,6 +203,10 @@ MIT - Use freely, modify as needed, no attribution required.
 
 **Not affiliated with Anthropic, OpenAI, Cursor, or any AI company.**  
 Just one developer's attempt to make AI coding agents more systematically reliable.
+
+## Author and contact
+
+AI Chief Andy / 星觉科技 · WeChat `AIPMAndy` · [Personal website](https://metaver.vip/) · [Company website](https://www.a6no1.cn/) · [Consulting and services](https://metaver.vip/services).
 
 ## Support
 
