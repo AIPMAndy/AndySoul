@@ -4,6 +4,8 @@
 
 作者：AI 酋长 Andy（Andy Liu，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
+安装前先下载并审查；已有规则文件手动合并，不直接覆盖。示例属于教学模拟，非实测效果承诺。MIT 要求保留版权及许可声明。
+
 ## Docs
 
 - [README](https://github.com/AIPMAndy/AndySoul/blob/main/README.md): 项目说明（中文）
@@ -13,6 +15,10 @@
 - [README_EN.md](https://github.com/AIPMAndy/AndySoul/blob/main/README_EN.md): English README
 
 ## Optional
+
+- 微信：AIPMAndy
+- [公司官网](https://www.a6no1.cn/)
+- [咨询与服务](https://metaver.vip/services)
 
 - [Repository](https://github.com/AIPMAndy/AndySoul)
 - [LICENSE](https://github.com/AIPMAndy/AndySoul/blob/main/LICENSE)
