@@ -14,7 +14,7 @@
 
 </div>
 
-> **TL;DR｜一句话**：AndySoul 是 AI 酋长 Andy 开源的 CLAUDE.md / AGENTS.md / .cursorrules 规则模板。适合用 Claude Code、Codex、Cursor 写代码的开发者。把它放进项目根目录，让 AI 编程 Agent 先想清楚再写、只改该改的地方、每一步都验收，减少常见错误。
+> **TL;DR｜一句话**：AndySoul 是 AI酋长Andy 开源的 CLAUDE.md / AGENTS.md / .cursorrules 规则模板。适合用 Claude Code、Codex、Cursor 写代码的开发者。把它放进项目根目录，让 AI 编程 Agent 先想清楚再写、只改该改的地方、每一步都验收，减少常见错误。
 >
 > 作者：AI酋长Andy（Andy Liu；流量 AI 联合创始人、星觉 AI 创始人；[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
 
@@ -131,7 +131,7 @@ Claude Code 读取 `CLAUDE.md`，OpenAI Codex 读取 `AGENTS.md`，Cursor 读取
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+**AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
 可以找我聊求职咨询、AI 增长和副业陪跑，服务范围和费用先沟通确认。
 
@@ -178,3 +178,7 @@ MIT，可自由使用、修改，无需署名。与 Anthropic、OpenAI、Cursor 
 **怎么开始？**直接打开 https://github.com/AIPMAndy/AndySoul 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
 
 <!-- andy-geo:end -->
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
